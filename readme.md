@@ -47,3 +47,21 @@ This project simulates an emergency ambulance control room. Ambulances are store
 ```bash
 g++ -std=c++11 main.cpp -o tracker
 ./tracker
+##sample output
+--- Emergency Call Dispatch Simulation ---
+CALL-01 -> AMB-101 (Basic) | Dist: 1.41 | ETA: 2.12 mins
+CALL-02 -> AMB-102 (ICU) | Dist: 1.41 | ETA: 1.70 mins
+CALL-03 -> AMB-103 (Basic) | Dist: 2.24 | ETA: 2.98 mins
+CALL-04 -> AMB-104 (ICU) | Dist: 1.41 | ETA: 1.54 mins
+CALL-05 -> AMB-105 (Basic) | Dist: 1.41 | ETA: 2.12 mins
+CALL-06 -> AMB-102 (ICU) | Dist: 5.83 | ETA: 7.00 mins
+
+================ RESPONSE TIME SUMMARY ================
+Call ID   Req Type    Amb ID      Distance    Resp (mins)    Status
+---------------------------------------------------------------
+CALL-01   ANY         AMB-101     1.41        2.12           Dispatched & Released
+CALL-02   ICU         AMB-102     1.41        1.70           Dispatched & Released
+CALL-03   Basic       AMB-103     2.24        2.98           Dispatched & Released
+CALL-04   ICU         AMB-104     1.41        1.54           Dispatched & Released
+CALL-05   ANY         AMB-105     1.41        2.12           Dispatched & Released
+CALL-06   ICU         AMB-102     5.83        7.00           Dispatched & Released
