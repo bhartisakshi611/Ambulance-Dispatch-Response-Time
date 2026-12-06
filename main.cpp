@@ -4,7 +4,6 @@
 
 using namespace std;
 
-
 struct Location {
     double x;
     double y;
@@ -21,7 +20,6 @@ struct Location {
     }
 };
 
-
 class NoAmbulanceException {
 private:
     string message;
@@ -36,17 +34,75 @@ public:
     }
 };
 
-int main() {
-    Location base(0.0, 0.0);
-    Location call(3.0, 4.0);
 
-    cout << "Base se call location ki distance: " << base.distanceTo(call) << endl;
+class Ambulance {
+private:
+    string id;
+    string type;
+    Location baseLocation;
+    double speed;
+    bool isAvailable;
 
-    try {
-        throw NoAmbulanceException("Test exception: Koi free ambulance nahi mili.");
-    } catch (const NoAmbulanceException& ex) {
-        cout << "Exception caught -> " << ex.getMessage() << endl;
+public:
+    Ambulance() {
+        id = "";
+        type = "Basic";
+        baseLocation = Location(0.0, 0.0);
+        speed = 40.0;
+        isAvailable = true;
     }
+
+    Ambulance(const string& ambId, const string& ambType, const Location& loc, double ambSpeed, bool available = true) {
+        id = ambId;
+        type = ambType;
+        baseLocation = loc;
+        speed = (ambSpeed > 0.0) ? ambSpeed : 40.0;
+        isAvailable = available;
+    }
+
+    string getId() const { return id; }
+    string getType() const { return type; }
+    Location getBaseLocation() const { return baseLocation; }
+    double getSpeed() const { return speed; }
+    bool getAvailability() const { return isAvailable; }
+
+    void markBusy() {
+        isAvailable = false;
+    }
+
+    void markFree() {
+        isAvailable = true;
+    }
+
+    void displayInfo() const {
+        cout << id << " | Type: " << type
+             << " | Base: (" << baseLocation.x << ", " << baseLocation.y << ")"
+             << " | Speed: " << speed
+             << " | Status: " << (isAvailable ? "Free" : "Busy") << endl;
+    }
+};
+
+int main() {
+    Ambulance fleet[5] = {
+        Ambulance("AMB-101", "Basic", Location(2.0, 3.0), 40.0, true),
+        Ambulance("AMB-102", "ICU", Location(8.0, 6.0), 50.0, true),
+        Ambulance("AMB-103", "Basic", Location(15.0, 12.0), 45.0, true),
+        Ambulance("AMB-104", "ICU", Location(4.0, 14.0), 55.0, true),
+        Ambulance("AMB-105", "Basic", Location(10.0, 2.0), 40.0, true)
+    };
+
+    cout << "Ambulance Fleet Status:" << endl;
+    for (int i = 0; i < 5; i++) {
+        fleet[i].displayInfo();
+    }
+
+    fleet[0].markBusy();
+    cout << "\nAMB-101 dispatch ke baad:" << endl;
+    fleet[0].displayInfo();
+
+    fleet[0].markFree();
+    cout << "Call complete hone ke baad:" << endl;
+    fleet[0].displayInfo();
 
     return 0;
 }
